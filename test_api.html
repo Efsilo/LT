@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тестирование API объявлений</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .section { border: 1px solid #ccc; margin: 10px; padding: 10px; }
+        button { margin: 5px; }
+        textarea { width: 300px; height: 60px; }
+    </style>
+</head>
+<body>
+    <h1>API для объявлений</h1>
+
+    <div class="section">
+        <h2>1. Создать объявление (POST)</h2>
+        <input type="text" id="title" placeholder="Заголовок">
+
+        <input type="text" id="desc" placeholder="Описание">
+
+        <input type="text" id="owner" placeholder="Владелец">
+
+        <button onclick="createAd()">Создать</button>
+        <div id="postResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Получить все объявления (GET)</h2>
+        <button onclick="getAllAds()">Получить все</button>
+        <pre id="getAllResult"></pre>
+    </div>
+
+    <div class="section">
+        <h2>3. Получить одно объявление (GET)</h2>
+        <input type="text" id="getOneId" placeholder="ID объявления">
+        <button onclick="getOneAd()">Получить</button>
+        <pre id="getOneResult"></pre>
+    </div>
+
+    <div class="section">
+        <h2>4. Редактировать объявление (PUT)</h2>
+        <input type="text" id="updateId" placeholder="ID объявления">
+
+        <input type="text" id="newTitle" placeholder="Новый заголовок">
+
+        <input type="text" id="newDesc" placeholder="Новое описание">
+
+        <button onclick="updateAd()">Обновить</button>
+        <div id="updateResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>5. Удалить объявление (DELETE)</h2>
+        <input type="text" id="deleteId" placeholder="ID объявления">
+        <button onclick="deleteAd()">Удалить</button>
+        <div id="deleteResult"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5000/ads';
+
+        async function createAd() {
+            const data = {
+                title: document.getElementById('title').value,
+                description: document.getElementById('desc').value,
+                owner: document.getElementById('owner').value
+            };
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            document.getElementById('postResult').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+        }
+
+        async function getAllAds() {
+            const response = await fetch(API_URL);
+            const result = await response.json();
+            document.getElementById('getAllResult').innerHTML = JSON.stringify(result, null, 2);
+        }
+
+        async function getOneAd() {
+            const id = document.getElementById('getOneId').value;
+            const response = await fetch(`${API_URL}/${id}`);
+            const result = await response.json();
+            document.getElementById('getOneResult').innerHTML = JSON.stringify(result, null, 2);
+        }
+
+        async function updateAd() {
+            const id = document.getElementById('updateId').value;
+            const data = {};
+            if (document.getElementById('newTitle').value) data.title = document.getElementById('newTitle').value;
+            if (document.getElementById('newDesc').value) data.description = document.getElementById('newDesc').value;
+
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            document.getElementById('updateResult').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+        }
+
+        async function deleteAd() {
+            const id = document.getElementById('deleteId').value;
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: 'DELETE'
+            });
+            const result = await response.json();
+            document.getElementById('deleteResult').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+        }
+    </script>
+</body>
+</html>

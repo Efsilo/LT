@@ -1,0 +1,65 @@
+# Виртуальное окружение
+venv/
+env/
+ENV/
+.venv/
+
+# База данных
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Логи и отладка
+*.log
+*.pid
+*.seed
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Файлы настроек
+.env
+.flaskenv
+.env.local
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# PyCharm
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# Отчеты о покрытии тестов
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
